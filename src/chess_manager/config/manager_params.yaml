@@ -1,0 +1,10 @@
+chess_manager:
+  ros__parameters:
+    # Human plays white ('w') or black ('b')
+    human_side: "w"
+    # Simulation mode (no physical arm)
+    sim: true
+    # Auto-execute AI moves on the robot arm
+    auto_execute: true
+    # Starting position (standard or custom FEN)
+    initial_fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"

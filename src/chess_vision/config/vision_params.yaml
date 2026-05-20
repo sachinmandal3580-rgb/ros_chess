@@ -1,0 +1,15 @@
+chess_vision_node:
+  ros__parameters:
+    model_path: ""  # Set to your trained YOLOv8 model .pt path
+    use_simple_model: true
+    camera_topic: "/camera/image_raw"
+    confidence_threshold: 0.5
+    # Board corner pixels [TL_x, TL_y, TR_x, TR_y, BR_x, BR_y, BL_x, BL_y]
+    board_corners: [100, 50, 540, 50, 540, 430, 100, 430]
+    publish_annotated: true
+    detection_rate: 2.0
+
+board_tracker_node:
+  ros__parameters:
+    stability_frames: 3
+    human_side: "w"

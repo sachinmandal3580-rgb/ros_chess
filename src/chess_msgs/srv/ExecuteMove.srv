@@ -1,0 +1,5 @@
+# Execute a chess move with the robot arm
+chess_msgs/ChessMove move
+---
+bool success
+string message

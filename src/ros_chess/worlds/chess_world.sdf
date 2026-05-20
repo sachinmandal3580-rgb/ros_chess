@@ -1,0 +1,482 @@
+<sdf version='1.10'>
+  <world name='chess_world'>
+    <physics name='1ms' type='ignored'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'/>
+    <plugin name='gz::sim::systems::UserCommands' filename='gz-sim-user-commands-system'/>
+    <plugin name='gz::sim::systems::SceneBroadcaster' filename='gz-sim-scene-broadcaster-system'/>
+    <plugin name='gz::sim::systems::Contact' filename='gz-sim-contact-system'/>
+    <gravity>0 0 -9.8000000000000007</gravity>
+    <magnetic_field>5.5644999999999998e-06 2.2875799999999999e-05 -4.2388400000000002e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <scene>
+      <ambient>0.400000006 0.400000006 0.400000006 1</ambient>
+      <background>0.699999988 0.699999988 0.699999988 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <model name='ground_plane'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+            <specular>0.100000001 0.100000001 0.100000001 1</specular>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>0 0 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='table'>
+      <static>true</static>
+      <pose>0 0 0 0 0 -1.5708000000000013</pose>
+      <link name='link'>
+        <collision name='surface'>
+          <pose>0 0 1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.5 0.80000000000000004 0.029999999999999999</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.59999999999999998</mu>
+                <mu2>0.59999999999999998</mu2>
+              </ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='visual1'>
+          <pose>0 0 1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.5 0.80000000000000004 0.029999999999999999</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.300000012 0.200000003 1</ambient>
+            <diffuse>0.699999988 0.400000006 0.300000012 1</diffuse>
+            <specular>0.100000001 0.100000001 0.100000001 1</specular>
+          </material>
+        </visual>
+        <collision name='front_left_leg'>
+          <pose>0.68000000000000005 0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='front_left_leg'>
+          <pose>0.68000000000000005 0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.300000012 0.300000012 0.300000012 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+        <collision name='front_right_leg'>
+          <pose>0.68000000000000005 -0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='front_right_leg'>
+          <pose>0.68000000000000005 -0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.300000012 0.300000012 0.300000012 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+        <collision name='back_right_leg'>
+          <pose>-0.68000000000000005 -0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='back_right_leg'>
+          <pose>-0.68000000000000005 -0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.300000012 0.300000012 0.300000012 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+        <collision name='back_left_leg'>
+          <pose>-0.68000000000000005 0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='back_left_leg'>
+          <pose>-0.68000000000000005 0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.300000012 0.300000012 0.300000012 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='chessboard_base'>
+      <static>true</static>
+      <pose>0 0 1 0 0 -1.5708000000000013</pose>
+      <link name='link_0'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.16666700000000001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.16666700000000001</iyy>
+            <iyz>0</iyz>
+            <izz>0.16666700000000001</izz>
+          </inertia>
+          <pose>0 0 0 0 0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <pose>0 0 0.044999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.68000000000000005 0.45000000000000001 0.089999999999999997</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1</mu>
+                <mu2>1</mu2>
+              </ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>0 0 0.044999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.68000000000000005 0.45000000000000001 0.089999999999999997</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.400000006 0.25 0.150000006 1</ambient>
+            <diffuse>0.600000024 0.349999994 0.200000003 1</diffuse>
+            <specular>0.100000001 0.100000001 0.100000001 1</specular>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/chessboard</uri>
+      <name>chessboard</name>
+      <pose>-0.0086689498275518417 -0.01165040023624897 1.0895099639892578 0 0 -1.5821497372905817</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/chessclock</uri>
+      <name>chessclock</name>
+      <pose>0.15864899754524231 -0.53790301084518433 1.0230499505996704 -0.0082347957349181711 0.056915603475198771 1.4270293439590556</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/rook_black</uri>
+      <name>rook_black_1</name>
+      <pose>0.1278039962053299 0.1182575523853302 1.0969300270080566 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/knight_black</uri>
+      <name>knight_black_1</name>
+      <pose>0.084392599761486026 0.12048812955617903 1.0900000333786011 0 0 -1.5769100652715917</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/bishop_black</uri>
+      <name>bishop_black_1</name>
+      <pose>0.049348030239343643 0.12248200178146362 1.0955599546432495 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/queen_black</uri>
+      <name>queen_black</name>
+      <pose>0.013095799833536148 0.11966340243816376 1.0900000333786011 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/king_black</uri>
+      <name>king_black</name>
+      <pose>-0.02447081170976162 0.12260200083255768 1.0900000333786011 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/bishop_black</uri>
+      <name>bishop_black_2</name>
+      <pose>-0.063823297619819641 0.11963723599910736 1.0900000333786011 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/knight_black</uri>
+      <name>knight_black_2</name>
+      <pose>-0.10390075296163558 0.12420997768640521 1.0900495052337646 0.025801403674231171 -0.00038441314696547002 1.5856903368962216</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/rook_black</uri>
+      <name>rook_black_2</name>
+      <pose>-0.13722600042819977 0.12436646223068237 1.0980199575424194 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_black</uri>
+      <name>pawn_black_1</name>
+      <pose>0.087428532540798187 0.084143303334712982 1.0996999740600586 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_black</uri>
+      <name>pawn_black_2</name>
+      <pose>0.11816100031137466 0.083032600581645966 1.101099967956543 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_black</uri>
+      <name>pawn_black_3</name>
+      <pose>0.048122700303792953 0.082536801695823669 1.0985426902770996 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_black</uri>
+      <name>pawn_black_4</name>
+      <pose>0.0035661798901855946 0.080890700221061707 1.0992405414581299 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_black</uri>
+      <name>pawn_black_5</name>
+      <pose>-0.025391697883605957 0.082958199083805084 1.0989899635314941 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_black</uri>
+      <name>pawn_black_6</name>
+      <pose>-0.064398564398288727 0.08092229813337326 1.099329948425293 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_black</uri>
+      <name>pawn_black_7</name>
+      <pose>-0.10432499647140503 0.082483686506748199 1.0991100072860718 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_black</uri>
+      <name>pawn_black_8</name>
+      <pose>-0.1414559930562973 0.081557109951972961 1.0990999937057495 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/rook_white</uri>
+      <name>rook_white_1</name>
+      <pose>0.12311577051877975 -0.14007000625133514 1.0969300270080566 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/knight_white</uri>
+      <name>knight_white_1</name>
+      <pose>0.084393098950386047 -0.14075499773025513 1.0915499925613403 0 0 -1.6112945747647098</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/bishop_white</uri>
+      <name>bishop_white_1</name>
+      <pose>0.049348000437021255 -0.14187489449977875 1.0955599546432495 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/queen_white</uri>
+      <name>queen_white</name>
+      <pose>0.0098572401329874992 -0.14163690805435181 1.0900000333786011 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/king_white</uri>
+      <name>king_white</name>
+      <pose>-0.025591000914573669 -0.14067457616329193 1.0900000333786011 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/bishop_white</uri>
+      <name>bishop_white_2</name>
+      <pose>-0.065590396523475647 -0.14339500665664673 1.0900000333786011 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/knight_white</uri>
+      <name>knight_white_2</name>
+      <pose>-0.10220299661159515 -0.14470200240612027 1.0913846492767334 0 0 1.5707999672671704</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/rook_white</uri>
+      <name>rook_white_2</name>
+      <pose>-0.14082899689674377 -0.14133700728416443 1.098686695098877 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_white</uri>
+      <name>pawn_white_1</name>
+      <pose>0.084520280361175537 -0.10302799940109253 1.0996999740600586 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_white</uri>
+      <name>pawn_white_2</name>
+      <pose>0.11816100031137466 -0.10458295792341232 1.101099967956543 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_white</uri>
+      <name>pawn_white_3</name>
+      <pose>0.046502299606800079 -0.10354699939489365 1.0985399484634399 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_white</uri>
+      <name>pawn_white_4</name>
+      <pose>0.0078046689741313457 -0.10418199747800827 1.0992399454116821 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_white</uri>
+      <name>pawn_white_5</name>
+      <pose>-0.029039099812507629 -0.10433076322078705 1.0989899635314941 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_white</uri>
+      <name>pawn_white_6</name>
+      <pose>-0.067974001169204712 -0.1041409969329834 1.099329948425293 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_white</uri>
+      <name>pawn_white_7</name>
+      <pose>-0.10338258743286133 -0.10273300111293793 1.0991100072860718 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/sachin/gazebo_models/pawn_white</uri>
+      <name>pawn_white_8</name>
+      <pose>-0.14379416406154633 -0.10350300371646881 1.0990999937057495 0 0 0</pose>
+    </include>
+    <light name='sun' type='directional'>
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>-0.5 0.10000000000000001 -0.90000000000000002</direction>
+      <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+      <specular>0.200000003 0.200000003 0.200000003 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <linear>0.01</linear>
+        <constant>0.90000000000000002</constant>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+  </world>
+</sdf>

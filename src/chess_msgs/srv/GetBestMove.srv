@@ -1,0 +1,12 @@
+# Request best move from Stockfish
+string fen             # current position FEN
+int32 depth            # search depth (default 20)
+int32 time_ms          # time limit in ms (0 = use depth)
+int32 skill_level      # 0-20, Stockfish skill level
+---
+string best_move       # UCI move e.g. "e2e4"
+string ponder_move     # suggested ponder move
+int32 evaluation       # centipawn evaluation
+string eval_type       # "cp" or "mate"
+bool success
+string message

@@ -1,0 +1,7 @@
+stockfish_node:
+  ros__parameters:
+    stockfish_path: "/usr/games/stockfish"
+    default_depth: 20
+    default_skill_level: 20
+    threads: 2
+    hash_mb: 128

@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      </plugin>
+  </gazebo>
+
+
+  <gazebo reference="camera_link">
+    <sensor type="camera" name="camera1">
+      <update_rate>30.0</update_rate>
+      <visualize>false</visualize>
+      <topic>camera/image_raw</topic> <camera name="head">
+        <horizontal_fov>1.3962634</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.01</near>
+          <far>25.0</far>
+        </clip>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.007</stddev>
+        </noise>
+      </camera>
+      <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      </plugin>
+    </sensor>
+  </gazebo>
+
+
+  <gazebo reference="left_finger">
+    <sensor name="left_finger" type="contact">
+      <always_on>true</always_on>
+      <update_rate>15.0</update_rate> 
+      <contact>
+        <collision>left_finger_collision</collision>
+      </contact>
+      <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact">
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>
